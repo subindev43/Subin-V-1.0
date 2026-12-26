@@ -1,0 +1,67 @@
+name: Build Subin V v1.0 IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Setup Rust for iOS (aarch64-apple-ios)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Build Rust online-bridge
+        working-directory: native-port/app
+        run: |
+          mkdir -p Build/Online
+          IPHONEOS_DEPLOYMENT_TARGET=15.0 cargo build --locked \
+            --manifest-path ../online-bridge/Cargo.toml \
+            --target-dir "$PWD/Build/Online/RustTarget" \
+            --release --lib --target aarch64-apple-ios
+          cp Build/Online/RustTarget/aarch64-apple-ios/release/libmugoat_online.a Build/Online/
+
+      - name: Generate Xcode project
+        working-directory: native-port/app
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        working-directory: native-port/app
+        run: |
+          xcodebuild -project PlayGTA5Native.xcodeproj \
+            -scheme PlayGTA5Native \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath Build/DerivedData \
+            GCC_OPTIMIZATION_LEVEL=2 \
+            SWIFT_OPTIMIZATION_LEVEL=-O \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            PRODUCT_BUNDLE_IDENTIFIER="com.subinv.gtav.ios" \
+            build
+
+      - name: Package SubinV-v1.0.ipa
+        working-directory: native-port/app
+        run: |
+          mkdir -p Build/Package/Payload
+          cp -R Build/DerivedData/Build/Products/Release-iphoneos/PlayGTA5Native.app Build/Package/Payload/
+          cd Build/Package
+          zip -r ../../SubinV-v1.0.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SubinV-v1.0-IPA
+          path: native-port/app/SubinV-v1.0.ipa

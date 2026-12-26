@@ -1,0 +1,82 @@
+{
+  "archive_checks_pass": true,
+  "local_test_methods_passed": 26,
+  "tests_are_mocked": true,
+  "packages": [
+    {
+      "channel": "stable",
+      "flavor": "trollstore",
+      "file": "com.zema.zgta-v.trollstore_1.1~beta1_all.deb",
+      "bytes": 3080,
+      "sha256": "2fede428edf60cea2bcf4a1fe40a91d283e063dfcd8e01d2bd03f2b35c443022",
+      "source_inputs_sha256": {
+        "control": "32f8cfbd8fd0b5d92c6cb47eb1dfe34d0b0e457161ef4519301aad02ccd51ea4",
+        "postinst": "ed24f94cfc932adc7f851d1fc5d59c73d57abb7f571bb77b1d5517303a9b3277"
+      },
+      "device_install_verified": false,
+      "ipa_sha256": "5ae11dfbae9677ffbfb86fbe24df3326667ac29f08c9d943dc51704daffec832",
+      "change_scope": "Naming-only wrapper; unchanged existing installer method and owner-tested IPA"
+    },
+    {
+      "channel": "stable",
+      "flavor": "appsync",
+      "file": "com.zema.zgta-v.appsync_1.1~beta1_iphoneos-arm.deb",
+      "bytes": 2800,
+      "sha256": "dbec15bf1c77207b67bc0657c028f642e0a8e205f0bde035d4c2130cd4bdb27a",
+      "source_inputs_sha256": {
+        "control": "706e1c1d57fe68abca6e0169e81ddf2f95361422add36adabecaa41c61bc97eb",
+        "postinst": "fb4ab2632ed3addb7de66e455ce1afe0effabf7f1890fe1105ed838787cc267b"
+      },
+      "device_install_verified": false,
+      "ipa_sha256": "5ae11dfbae9677ffbfb86fbe24df3326667ac29f08c9d943dc51704daffec832",
+      "change_scope": "Naming-only wrapper; unchanged existing installer method and owner-tested IPA"
+    }
+  ],
+  "original_relayrace_metadata_byte_preserved": true,
+  "original_relayrace_deb_sha256": "c2d14fea1cb4919fc6b40a57c58b084a4e2703fdedebec8ad2e4d2926120b914",
+  "phone_install_test_pending": false,
+  "AppSync_dependency_server": "https://cydia.akemi.ai timed out from the Mac; availability unverified",
+  "appsync_upstream_commit": "235aca6cddfbdc9fa87fcb5b2aec2df37ed6d65a",
+  "app_build_source_commit": "3648065f50928fb8cd147d04bb17363f4b1e4b05",
+  "app_ipa_sha256": "5ae11dfbae9677ffbfb86fbe24df3326667ac29f08c9d943dc51704daffec832",
+  "observed_device_failure": {
+    "version": "0.88-1",
+    "stage": "helper discovery before download",
+    "TrollStore_installed": "2.1.1",
+    "ZGTA_V_installed": false,
+    "source_fixes": "0.88-2 corrects /rootfs lookup, accepts official UID 33 ownership, converts native IPA paths in a RootHide context",
+    "phone_retest_pending": false
+  },
+  "roothide_developer_commit": "c53cc199f1bab7d7ea2fd70f0a14e215b1f3461b",
+  "physical_verification": "downloads/zgta-v-device-install.json",
+  "previous_device_confirmation": "Build90 Sileo/TrollStore app replacement and folder scanning confirmed from owner logs; provider archive read fails with EPERM",
+  "current_build": 109,
+  "current_installer_version": "1.1~beta1",
+  "current_phone_install_test_pending": true,
+  "installer_template_tests": "26 mocked public installer/catalog/index methods passed. Both0.109-2 archives, exact rendered scripts, old stanzas and compressed indexes checked.",
+  "observed_archive_read_failure": {
+    "build": 90,
+    "errno": "EPERM / Operation not permitted",
+    "stage": "source read before extraction",
+    "build91_provider_retest_pending": false
+  },
+  "current_phone_install_test_scope": "Legacy private0.109-1 installation/data and exact Build109 voice passed; new1.1~beta1 metadata wrapper is not separately phone-tested. AppSync untested.",
+  "previous_owner_archive_confirmation": "downloads/zgta-v-build91-owner-confirmation.json",
+  "local_test_environment": "Intel Mac:26 mocked public installer/catalog/index checks pass. Actual archives built by the existing unprivileged Linux dpkg-deb1.22.22. No additional phone test requested.",
+  "upgrade_version_comparison": "PASS: old packages <1.1~beta1 <1.1~beta2 <1.1 <1.2~beta1",
+  "previous106_target_scene": "Owner confirmed buildings stable at parking/highway on29October2026; broader current107acceptance pending.",
+  "current_owner_confirmation": "downloads/zgta-v-build109-owner-confirmation.json",
+  "public_promotion_approved": true,
+  "current_trollstore_installer_version": "1.1~beta1",
+  "current_appsync_installer_version": "1.1~beta1",
+  "AppSync_phone_install_test_pending": true,
+  "current_installer_confirmation": "downloads/zgta-v-build109-owner-confirmation.json",
+  "versioning_update": {
+    "version": "1.1~beta1",
+    "display_version": "1.1 beta 1",
+    "legacy_trollstore_owner_test": "0.109-1",
+    "new_wrapper_phone_test": "NOT_RUN",
+    "unchanged_ipa_sha256": "5ae11dfbae9677ffbfb86fbe24df3326667ac29f08c9d943dc51704daffec832"
+  },
+  "device_acceptance": "Legacy private0.109-1 installation/data and exact Build109 voice passed; new1.1~beta1 metadata wrapper is not separately phone-tested. AppSync untested."
+}
